@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TapTrench Laptop</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .history { margin-top: 30px; }
+        .history-item { padding: 10px; border-bottom: 1px solid #eee; }
+        .timestamp { color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>TapTrench 📡</h1>
+    <div id="history" class="history">
+        {% for item in history %}
+            <div class="history-item">
+                <div>{{ item[1] }}</div>
+                <div class="timestamp">{{ item[2] }}</div>
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        const ws = new WebSocket("ws://" + window.location.host + "/ws");
+        ws.onmessage = function(event) {
+            const history = document.getElementById("history");
+            const item = document.createElement("div");
+            item.className = "history-item";
+            const text = event.data.replace('new_item:', '');
+            // Escape HTML to prevent injection
+            const escapedText = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            item.innerHTML = `
+                <div>${escapedText}</div>
+                <div class="timestamp">${new Date().toLocaleString()}</div>
+            `;
+            history.insertBefore(item, history.firstChild);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Local database and generated files
+TapTrench.db*
+*.sqlite
+*.sqlite3
+static/qr.png
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+.vscode/
+
+# Local modernization artifacts, not part of the application
+.github/modernize/
+batch-report.yaml
