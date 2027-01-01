@@ -17,6 +17,7 @@ Instantly share links and text from your phone to laptop over the same Wi-Fi net
 2. Manual setup (optional):
    - Install requirements: `pip install -r requirements.txt`
    - Start server: `python server.py`
+   - Run tests: `python -m pytest`
 3. On your laptop, open the QR code or go to `http://localhost:8765`
 4. On your phone, scan the QR code to open the sending UI
 

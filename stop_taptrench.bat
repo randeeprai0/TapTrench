@@ -1,9 +1,15 @@
 @echo off
 setlocal
 
-for /f "skip=1 tokens=5" %%P in ('netstat -ano ^| findstr /r /c:"TCP .*:8765 .*LISTENING"') do (
+set "STOPPED="
+for /f "tokens=* delims= " %%P in ('powershell -NoProfile -Command "(Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique) -join ' '"') do (
+if defined STOPPED goto stopped
+for %%I in (%%P) do (
+    set "STOPPED=1"
     echo Stopping TapTrench process %%P...
-    taskkill /PID %%P /F >nul 2>&1
+    taskkill /PID %%I /F >nul 2>&1
+)
 )
 
+:stopped
 echo TapTrench has been stopped.

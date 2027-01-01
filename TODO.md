@@ -45,7 +45,7 @@ checklist current as the project evolves.
 - [ ] Test phone success, validation, server-error, and network-offline states.
 - [ ] Verify history after page refresh and server restart.
 - [ ] Add tests for the 50-item history cap and text-length limit.
-- [ ] Improve startup, port-conflict, and shutdown behavior on Windows.
+- [x] Improve startup, port-conflict, and shutdown behavior on Windows.
 - [ ] Test clipboard behavior on every supported operating system.
 
 ## 3. Professional UI and accessibility
